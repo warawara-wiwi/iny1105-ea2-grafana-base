@@ -8,6 +8,11 @@ FROM grafana/grafana:latest
 # TODO: Declara el VOLUME para persistir los datos de Grafana
 #       Directorio de datos de la aplicación: /var/lib/grafana
 #       Directorio de logs del servicio:      /var/log/grafana
+LABEL maintainer="ja.carof@duocuc.cl"
+LABEL version="1.0.0"
+LABEL description="Grafana - Docker"
+
+VOLUME ["/var/lib/grafana","/var/log/grafana"]
 
 # Puerto de la interfaz web de Grafana
 EXPOSE 3000

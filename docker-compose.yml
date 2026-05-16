@@ -12,12 +12,13 @@ services:
       #       Nombre del volumen: grafana_data
       #       Ruta dentro del contenedor: /var/lib/grafana
       #       Justificación: ¿por qué Named Volume y no Bind Mount para este directorio?
-      - ???
+      - grafana_data:/var/lib/grafana
+
 
       # TODO: Bind Mount para los logs
       #       Los logs de Grafana están en /var/log/grafana dentro del contenedor
       #       Deben ser accesibles en ./logs del host (para auditoría)
-      - ???
+      - ./logs/:/var/log/grafana
 
     environment:
       - TZ=America/Santiago
@@ -25,7 +26,12 @@ services:
       #       Variable: GF_SECURITY_ADMIN_PASSWORD
       #       Valor:    clinica2026
 
+      - export GF_SECURITY_ADMIN_PASSWORD=clinica2026
 # TODO: Declara el named volume grafana_data a nivel raíz
 #       Debe estar definido aquí para que Docker Compose lo gestione como recurso independiente
-volumes:
-  ???
+  volumes:
+    grafana_data:
+      driver: local
+      labels:
+        com.iny1105.description: "Datos persistentes de Grafana - plugins y base de datos"
+        com.iny1105.owner: "Javier"
